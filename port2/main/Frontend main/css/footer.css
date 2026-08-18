@@ -1,0 +1,187 @@
+/* ==========================================================================
+   PARTS 11 & 12 - FOOTER, CUSTOM CURSOR & ANIME AURA FX STYLES
+   Theme: Deep Space Black (#05070D), Cyan (#22D3EE), Electric Blue (#3B82F6), Neon Purple (#7C3AED)
+   ========================================================================== */
+
+/* Top Scroll Progress Bar (Cyan -> Electric Blue) */
+#scroll-progress-fill {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0%;
+  background: linear-gradient(90deg, #7C3AED 0%, #3B82F6 50%, #22D3EE 100%);
+  z-index: 100005;
+  box-shadow: 0 0 12px #22D3EE, 0 0 20px #3B82F6;
+  transition: width 0.1s linear;
+}
+
+/* Floating Back To Top Button */
+#back-to-top {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: #0B1023;
+  border: 1.5px solid var(--accent-cyan);
+  color: var(--accent-cyan);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9990;
+  cursor: pointer;
+  box-shadow: 0 0 20px rgba(34, 211, 238, 0.4);
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+#back-to-top.visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+#back-to-top:hover {
+  background: linear-gradient(135deg, #3B82F6 0%, #7C3AED 100%);
+  color: #FFFFFF;
+  border-color: #22D3EE;
+  transform: translateY(-4px) scale(1.08);
+  box-shadow: 0 0 30px rgba(34, 211, 238, 0.75), 0 0 40px rgba(124, 58, 237, 0.5);
+}
+
+#back-to-top svg {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+}
+
+/* Footer Container */
+.site-footer {
+  position: relative;
+  background: #030408;
+  border-top: 1px solid rgba(59, 130, 246, 0.25);
+  padding: 60px 8% 30px 8%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 30px;
+  text-align: center;
+}
+
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.footer-logo-text {
+  font-family: 'Cinzel', serif;
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  color: var(--accent-cyan);
+  text-shadow: 0 0 15px rgba(34, 211, 238, 0.5);
+}
+
+.footer-nav-links {
+  display: flex;
+  gap: 25px;
+  list-style: none;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.footer-nav-links a {
+  text-decoration: none;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.84rem;
+  color: #9CA3AF;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition: color 0.3s ease;
+}
+
+.footer-nav-links a:hover {
+  color: var(--accent-cyan);
+}
+
+.footer-bottom-text {
+  font-size: 0.8rem;
+  color: #6B7280;
+  letter-spacing: 0.08em;
+}
+
+.footer-bottom-text span {
+  color: var(--accent-cyan);
+}
+
+/* Custom Glowing Electric Cyan / Blue Cursor */
+.custom-cursor-dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 8px;
+  height: 8px;
+  background-color: var(--accent-cyan);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 999999;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 12px #22D3EE, 0 0 20px #3B82F6;
+  transition: transform 0.1s ease;
+}
+
+.custom-cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 36px;
+  height: 36px;
+  border: 1.5px solid rgba(59, 130, 246, 0.7);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 999998;
+  transform: translate(-50%, -50%);
+  transition: width 0.2s ease, height 0.2s ease, border-color 0.2s ease, transform 0.15s ease-out;
+  box-shadow: 0 0 20px rgba(59, 130, 246, 0.4), 0 0 30px rgba(124, 58, 237, 0.25);
+}
+
+/* Cursor Hover state over interactive elements */
+body.cursor-hover .custom-cursor-ring {
+  width: 55px;
+  height: 55px;
+  border-color: #22D3EE;
+  background: rgba(59, 130, 246, 0.12);
+  box-shadow: 0 0 30px rgba(34, 211, 238, 0.6);
+}
+
+/* Mouse Trail Particles Styling */
+.cursor-trail-particle {
+  position: fixed;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 999995;
+  transform: translate(-50%, -50%);
+  animation: cursorTrailFade 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes cursorTrailFade {
+  0% {
+    opacity: 0.9;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.2);
+  }
+}
+
+@media (max-width: 992px) {
+  .custom-cursor-dot,
+  .custom-cursor-ring,
+  .cursor-trail-particle {
+    display: none; /* Hide custom cursor on touch devices */
+  }
+}

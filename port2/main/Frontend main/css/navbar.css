@@ -1,0 +1,380 @@
+/* ==========================================================================
+   PART 3 - ANIME AURA NAVIGATION BAR STYLES
+   Theme: Midnight Blue (#0B1023), Electric Blue (#3B82F6), Cyan (#22D3EE)
+   ========================================================================== */
+
+/* Main Fixed Navbar Container */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 10000;
+  padding: 24px 6%;
+  background: transparent;
+  transition: all 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  border-bottom: 1px solid rgba(59, 130, 246, 0);
+}
+
+/* Glassmorphism State on Scroll */
+.navbar.scrolled {
+  padding: 14px 6%;
+  background: rgba(11, 16, 35, 0.88);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid rgba(59, 130, 246, 0.3);
+  box-shadow: 0 10px 30px rgba(5, 7, 13, 0.9), 0 0 25px rgba(59, 130, 246, 0.15);
+}
+
+.nav-container {
+  max-width: 1350px;
+  margin: 0 auto;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* --------------------------------------------------------------------------
+   LEFT SIDE - BRAND LOGO
+   -------------------------------------------------------------------------- */
+.nav-brand-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.35s ease;
+}
+
+.nav-logo-box {
+  position: relative;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #111836 0%, #05070D 100%);
+  border: 1.5px solid var(--gold-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 18px rgba(59, 130, 246, 0.4), 0 0 10px rgba(212, 175, 55, 0.3);
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  overflow: hidden;
+}
+
+.nav-logo-img {
+  width: 85%;
+  height: 85%;
+  object-fit: contain;
+  filter: drop-shadow(0 0 8px rgba(34, 211, 238, 0.7));
+}
+
+.nav-logo-text {
+  font-family: 'Cinzel', serif;
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  color: var(--glow-white);
+  text-transform: uppercase;
+  transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+
+/* Hover Effect on Brand Logo */
+.nav-brand-group:hover .nav-logo-box {
+  transform: scale(1.08) rotate(6deg);
+  border-color: var(--accent-cyan);
+  box-shadow: 0 0 25px rgba(34, 211, 238, 0.7), inset 0 0 10px rgba(59, 130, 246, 0.5);
+}
+
+.nav-brand-group:hover .nav-logo-text {
+  color: var(--accent-cyan);
+  text-shadow: 0 0 12px rgba(34, 211, 238, 0.6);
+}
+
+/* --------------------------------------------------------------------------
+   CENTER - MENU ITEMS
+   -------------------------------------------------------------------------- */
+.nav-menu-desktop {
+  display: flex;
+  align-items: center;
+  list-style: none;
+  gap: 28px;
+}
+
+.nav-link {
+  position: relative;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.84rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #9CA3AF;
+  text-decoration: none;
+  padding: 8px 0;
+  transition: color 0.35s ease, text-shadow 0.35s ease;
+}
+
+/* Animated Electric Cyan Underline */
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0%;
+  height: 2px;
+  background: linear-gradient(90deg, #7C3AED 0%, #3B82F6 50%, #22D3EE 100%);
+  border-radius: 2px;
+  box-shadow: 0 0 10px rgba(34, 211, 238, 0.7);
+  transition: width 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: var(--accent-cyan);
+  text-shadow: 0 0 12px rgba(34, 211, 238, 0.5);
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+  width: 100%;
+}
+
+/* --------------------------------------------------------------------------
+   RIGHT SIDE - ACTIONS & SOCIAL ICONS
+   -------------------------------------------------------------------------- */
+.nav-actions-group {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+/* Social Icons */
+.nav-socials {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.social-icon-link {
+  color: #9CA3AF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(59, 130, 246, 0.2);
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  text-decoration: none;
+}
+
+.social-icon-link svg {
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+  transition: transform 0.3s ease;
+}
+
+.social-icon-link:hover {
+  color: var(--accent-cyan);
+  border-color: var(--primary-glow);
+  background: rgba(59, 130, 246, 0.15);
+  box-shadow: 0 0 15px rgba(59, 130, 246, 0.5);
+  transform: translateY(-3px);
+}
+
+.social-icon-link:hover svg {
+  transform: scale(1.1);
+}
+
+/* Navbar Resume CTA Button */
+.btn-nav-resume {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 22px;
+  border: 1.5px solid var(--primary-glow);
+  border-radius: 30px;
+  background: transparent;
+  color: var(--accent-cyan);
+  font-family: 'Cinzel', serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 0 14px rgba(59, 130, 246, 0.25);
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-nav-resume:hover {
+  background: linear-gradient(135deg, #3B82F6 0%, #7C3AED 100%);
+  color: #FFFFFF;
+  border-color: #22D3EE;
+  box-shadow: 0 0 25px rgba(59, 130, 246, 0.6), 0 0 40px rgba(124, 58, 237, 0.4);
+  transform: translateY(-2px);
+}
+
+/* --------------------------------------------------------------------------
+   HAMBURGER TOGGLE BUTTON (Mobile / Tablet)
+   -------------------------------------------------------------------------- */
+.nav-hamburger-btn {
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 30px;
+  height: 22px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  z-index: 10002;
+  padding: 0;
+}
+
+.hamburger-line {
+  width: 100%;
+  height: 2px;
+  background-color: var(--accent-cyan);
+  border-radius: 2px;
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 0 8px rgba(34, 211, 238, 0.5);
+}
+
+/* Hamburger Active Transform (☰ -> ✖) */
+.nav-hamburger-btn.active .hamburger-line:nth-child(1) {
+  transform: translateY(10px) rotate(45deg);
+  background-color: #F8FAFC;
+}
+
+.nav-hamburger-btn.active .hamburger-line:nth-child(2) {
+  opacity: 0;
+  transform: translateX(-10px);
+}
+
+.nav-hamburger-btn.active .hamburger-line:nth-child(3) {
+  transform: translateY(-10px) rotate(-45deg);
+  background-color: #F8FAFC;
+}
+
+/* --------------------------------------------------------------------------
+   MOBILE SLIDING DRAWER MENU
+   -------------------------------------------------------------------------- */
+.mobile-drawer-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(5, 7, 13, 0.85);
+  backdrop-filter: blur(8px);
+  z-index: 9998;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.4s ease, visibility 0.4s ease;
+}
+
+.mobile-drawer-overlay.open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.mobile-menu-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 310px;
+  max-width: 85vw;
+  height: 100vh;
+  background: rgba(11, 16, 35, 0.96);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  z-index: 10001;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 95px 35px 50px 35px;
+  transform: translateX(100%);
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: -15px 0 40px rgba(5, 7, 13, 0.9);
+  border-left: 1px solid rgba(59, 130, 246, 0.3);
+}
+
+.mobile-menu-drawer.open {
+  transform: translateX(0);
+}
+
+.mobile-nav-list {
+  display: flex;
+  flex-direction: column;
+  list-style: none;
+  gap: 20px;
+}
+
+.mobile-nav-link {
+  font-family: 'Cinzel', serif;
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  color: #9CA3AF;
+  text-decoration: none;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: color 0.3s ease, padding 0.3s ease;
+}
+
+.mobile-nav-link:hover,
+.mobile-nav-link.active {
+  color: var(--accent-cyan);
+  padding-left: 8px;
+  text-shadow: 0 0 10px rgba(34, 211, 238, 0.5);
+}
+
+.mobile-drawer-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  padding-top: 30px;
+  border-top: 1px solid rgba(59, 130, 246, 0.2);
+}
+
+.mobile-drawer-socials {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+}
+
+/* --------------------------------------------------------------------------
+   RESPONSIVE MEDIA QUERIES
+   -------------------------------------------------------------------------- */
+
+/* Hide desktop menu below 1100px & show hamburger */
+@media (max-width: 1100px) {
+  .nav-menu-desktop,
+  .nav-actions-group .nav-socials {
+    display: none;
+  }
+
+  .nav-hamburger-btn {
+    display: flex;
+  }
+}
+
+@media (max-width: 480px) {
+  .navbar {
+    padding: 18px 5%;
+  }
+
+  .nav-logo-text {
+    font-size: 1rem;
+    letter-spacing: 0.12em;
+  }
+
+  .btn-nav-resume {
+    padding: 6px 14px;
+    font-size: 0.72rem;
+  }
+}

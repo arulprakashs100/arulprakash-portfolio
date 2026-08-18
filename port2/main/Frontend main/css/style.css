@@ -1,0 +1,154 @@
+/* ==========================================================================
+   PRIMARY MASTER STYLESHEET (10/10 POLISH)
+   Imports Google Fonts, root design system, and all modular section stylesheets.
+   ========================================================================== */
+
+/* Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;800;900&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Montserrat:wght@300;400;500;600;700&family=Outfit:wght@400;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap');
+
+/* Modular CSS Imports */
+@import url('./backgrounds.css');
+@import url('./loader.css');
+@import url('./navbar.css');
+@import url('./hero.css');
+@import url('./about.css');
+@import url('./skills.css');
+@import url('./projects.css');
+@import url('./experience.css');
+@import url('./certificates.css');
+@import url('./contact.css');
+@import url('./footer.css');
+
+/* Root Variables - Anime Aura Theme */
+:root {
+  --bg-primary: #05070D;       /* Deep Space Black */
+  --bg-surface: #0B1023;       /* Midnight Blue / Glass Surface */
+  --bg-surface-elevated: #111836;
+  
+  --primary-glow: #3B82F6;     /* Electric Blue */
+  --secondary-glow: #7C3AED;   /* Neon Purple */
+  --accent-cyan: #22D3EE;      /* Cyan Spark */
+  --glow-white: #F8FAFC;       /* Ice White */
+  
+  --text-main: #E5E7EB;        /* Soft White */
+  --text-muted: #9CA3AF;       /* Soft Gray */
+  
+  /* 5% Luxury Gold Accents */
+  --gold-primary: #D4AF37;
+  --gold-secondary: #F3E8C6;
+  --gold-glow: rgba(212, 175, 55, 0.4);
+
+  --aura-blue: rgba(59, 130, 246, 0.5);
+  --aura-purple: rgba(124, 58, 237, 0.4);
+  --aura-cyan: rgba(34, 211, 238, 0.5);
+
+  --border-glass: rgba(59, 130, 246, 0.25);
+  --border-neon-cyan: rgba(34, 211, 238, 0.6);
+  --border-neon-blue: rgba(59, 130, 246, 0.6);
+  --border-neon-purple: rgba(124, 58, 237, 0.6);
+
+  --shadow-electric: 0 0 20px rgba(59, 130, 246, 0.4), 0 0 40px rgba(124, 58, 237, 0.25);
+  --shadow-neon-cyan: 0 0 25px rgba(34, 211, 238, 0.4);
+}
+
+/* Global Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+html, body {
+  width: 100%;
+  background-color: var(--bg-primary);
+  color: var(--text-main);
+  font-family: 'Poppins', sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Homepage Main Container with Slide Up Reveal Transition */
+#homepage {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1), transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+  visibility: hidden;
+}
+
+#homepage.visible {
+  opacity: 1;
+  transform: translateY(0);
+  visibility: visible;
+}
+
+/* Base Section Title Styling */
+.section-title-wrapper {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  margin-bottom: 55px;
+}
+
+.section-tag {
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.35em;
+  color: var(--accent-cyan);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+  display: block;
+  text-shadow: 0 0 12px rgba(34, 211, 238, 0.5);
+}
+
+.section-heading {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(2.1rem, 3.8vw, 3.2rem);
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  color: #FFFFFF;
+  text-transform: uppercase;
+  background: linear-gradient(135deg, #FFFFFF 0%, #3B82F6 60%, #7C3AED 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 0 30px rgba(59, 130, 246, 0.4);
+}
+
+/* Luxury Diamond Section Divider (────────────◆────────────) */
+.luxury-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto 60px auto;
+  opacity: 0.8;
+}
+
+.luxury-divider::before,
+.luxury-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, rgba(59, 130, 246, 0.5) 50%, transparent 100%);
+}
+
+.diamond-icon {
+  font-size: 0.9rem;
+  color: var(--gold-primary);
+  text-shadow: 0 0 10px rgba(212, 175, 55, 0.8);
+  transform: rotate(45deg);
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border: 1.5px solid var(--gold-primary);
+  background: #05070D;
+  box-shadow: 0 0 12px var(--gold-primary), 0 0 20px var(--primary-glow);
+}

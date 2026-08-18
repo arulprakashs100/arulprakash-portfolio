@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>About Me | Arul Prakash Portfolio</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body style="background:#050505; color:#fff;">
+  <section id="about" class="about-wrapper">
+    <div class="section-title-wrapper">
+      <span class="section-tag">01. Discovery</span>
+      <h2 class="section-heading">About Me</h2>
+    </div>
+
+    <div class="about-grid">
+      <div class="about-visual-col">
+        <div class="about-photo-wrapper">
+          <div class="about-ring-dotted"></div>
+          <div class="about-ring-glow"></div>
+          <div class="about-img-box">
+            <img src="assets/profile.png" alt="Arul Prakash" class="about-img">
+          </div>
+        </div>
+      </div>
+
+      <div class="about-content-col">
+        <h3 class="about-greeting-title">Hi, I'm <span>Arul Prakash</span></h3>
+        <p class="about-story-text">
+          Passionate Java Full Stack Developer and Electronics & Communication Engineering student who enjoys building modern web applications and innovative robotics projects.
+        </p>
+
+        <div id="story-full" class="story-full">
+          <p>My journey began with a deep curiosity for how embedded systems and web software intersect. From writing clean Object-Oriented Java code to designing intuitive browser interfaces, I focus on building robust, scalable solutions.</p>
+        </div>
+
+        <button id="read-more-btn" class="btn-read-more">
+          <span id="read-more-label">Read More</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <script src="js/about.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => window.initAbout());
+  </script>
+</body>
+</html>

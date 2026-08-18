@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Premium Animated Energy Sphere | Cinematic UI</title>
+  
+  <!-- Google Fonts -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap">
+  
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Background Nebula and Star Canvas -->
+  <div class="space-background">
+    <div class="nebula-glow-blue"></div>
+    <div class="nebula-glow-purple"></div>
+    <canvas id="space-stars"></canvas>
+  </div>
+
+  <!-- Main Energy Sphere Component -->
+  <div class="energy-sphere-wrapper">
+    <div class="energy-sphere-container" id="energy-sphere">
+      <!-- Layer 8: Soft Radial Glow Backdrop -->
+      <div class="sphere-layer-radial-glow"></div>
+      
+      <!-- Layer 7: Transparent Smoke Aura -->
+      <div class="sphere-layer-smoke"></div>
+      
+      <!-- Layer 6: Procedural Lightning Arcs Canvas -->
+      <canvas id="sphere-lightning-canvas" class="sphere-lightning"></canvas>
+
+      <!-- Layer 5: Orbiting Particles Canvas -->
+      <canvas id="sphere-particles-canvas" class="sphere-particles"></canvas>
+      
+      <!-- Layer 4: Plasma Energy Waves -->
+      <div class="sphere-layer-plasma"></div>
+      
+      <!-- Layer 3: Purple Plasma Ring (CCW) -->
+      <div class="sphere-layer-purple-ring"></div>
+      
+      <!-- Layer 2: Swirling Electric Blue Ring (CW) -->
+      <div class="sphere-layer-blue-ring"></div>
+      
+      <!-- Connection Lines Canvas (between core and capsules) -->
+      <canvas id="portal-connections-canvas" class="sphere-connections"></canvas>
+
+      <!-- Layer 1: Glowing Blue-White Energy Core -->
+      <div class="sphere-core-container">
+        <div class="energy-core-sparkle"></div>
+        <div class="energy-core"></div>
+        <div class="energy-core-pulse"></div>
+      </div>
+
+      <!-- Container for orbiting technology capsules -->
+      <div class="capsules-orbit-wrapper" id="capsules-orbit-wrapper"></div>
+      
+      <!-- Decorative Floating Energy Sparks -->
+      <span class="floating-spark fs-1">⚡</span>
+      <span class="floating-spark fs-2">🌀</span>
+      <span class="floating-spark fs-3">✨</span>
+      <span class="floating-spark fs-4">✦</span>
+    </div>
+  </div>
+
+  <!-- SVG Turbulence Distortion Filter for Fluid Chakra Leakage -->
+  <svg style="position: absolute; width: 0; height: 0; pointer-events: none;">
+    <defs>
+      <filter id="chakra-leakage-filter">
+        <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" result="noise" seed="0" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="35" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- JavaScript -->
+  <script src="script.js"></script>
+</body>
+</html>

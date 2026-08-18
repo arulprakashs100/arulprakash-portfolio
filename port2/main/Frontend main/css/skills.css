@@ -1,0 +1,183 @@
+/* ==========================================================================
+   PART 5 - ANIME AURA SKILLS SECTION STYLES
+   Theme: Electric Blue Border (#3B82F6), Purple Glow Shadow (#7C3AED), Cyan Stars (#22D3EE)
+   ========================================================================== */
+
+.skills-wrapper {
+  position: relative;
+  padding: 85px 8%;
+  background: radial-gradient(circle at 85% 50%, #0B1023 0%, #05070D 85%);
+  overflow: hidden;
+}
+
+.skills-categories-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  max-width: 1300px;
+  margin: 0 auto;
+  align-items: stretch; /* Equal height cards */
+}
+
+/* Category Card Styling */
+.skill-category-card {
+  background: rgba(11, 16, 35, 0.85);
+  border: 1px solid rgba(59, 130, 246, 0.3);
+  border-radius: 18px;
+  padding: 20px 24px;
+  box-shadow: 0 8px 24px rgba(5, 7, 13, 0.7), 0 0 15px rgba(59, 130, 246, 0.15), inset 0 0 15px rgba(59, 130, 246, 0.05);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s ease, box-shadow 0.4s ease, background 0.4s ease, opacity 0.6s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.skill-category-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(34, 211, 238, 0.6);
+  box-shadow: 0 15px 35px rgba(59, 130, 246, 0.35), 0 0 25px rgba(34, 211, 238, 0.35);
+  background: rgba(17, 24, 54, 0.92);
+}
+
+/* Category Header Styling */
+.category-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: 'Cinzel', serif;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: var(--accent-cyan);
+  text-transform: uppercase;
+  margin-bottom: 18px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(59, 130, 246, 0.25);
+  position: relative;
+}
+
+.category-header::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 35%;
+  height: 1px;
+  background: var(--accent-cyan);
+  box-shadow: 0 0 8px var(--accent-cyan);
+}
+
+.category-icon {
+  font-size: 1.25rem;
+}
+
+.skills-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex-grow: 1;
+  justify-content: flex-start;
+}
+
+/* Skill Row Item */
+.skill-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 52px;
+  padding: 0 18px;
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid rgba(59, 130, 246, 0.18);
+  border-radius: 14px;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease, background 0.3s ease, box-shadow 0.3s ease, opacity 0.5s ease;
+  box-sizing: border-box;
+}
+
+.skill-item:hover {
+  background: rgba(59, 130, 246, 0.12);
+  border-color: rgba(34, 211, 238, 0.5);
+  transform: translateY(-4px);
+  box-shadow: 0 0 20px rgba(59, 130, 246, 0.35), 0 0 10px rgba(124, 58, 237, 0.2);
+}
+
+.skill-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.skill-tech-icon {
+  width: 20px;
+  height: 20px;
+  fill: var(--accent-cyan);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.4s ease, filter 0.4s ease;
+}
+
+.skill-item:hover .skill-tech-icon {
+  transform: rotate(360deg) scale(1.15);
+  filter: drop-shadow(0 0 8px #22D3EE);
+}
+
+.skill-name {
+  font-family: 'Poppins', sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  color: #F8FAFC;
+  letter-spacing: 0.05em;
+}
+
+.skill-stars {
+  font-size: 0.85rem;
+  color: var(--accent-cyan);
+  letter-spacing: 2px;
+  text-shadow: 0 0 8px rgba(34, 211, 238, 0.7);
+}
+
+.skill-stars .empty-star {
+  color: rgba(59, 130, 246, 0.25);
+  text-shadow: none;
+}
+
+/* Scroll Reveal Animations states */
+.skill-category-card.reveal-hidden {
+  opacity: 0;
+  transform: translateY(35px);
+}
+
+.skill-category-card.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.skill-item.row-hidden {
+  opacity: 0;
+  transform: translateX(-25px);
+}
+
+.skill-item.row-visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Responsive Rules */
+@media (max-width: 992px) {
+  .skills-categories-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .skills-categories-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  
+  .skills-wrapper {
+    padding: 70px 6%;
+  }
+}

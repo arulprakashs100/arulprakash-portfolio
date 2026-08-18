@@ -1,0 +1,129 @@
+/* ==========================================================================
+   PART 8 - ANIME AURA CERTIFICATES GALLERY STYLES
+   Theme: Midnight Glass (#0B1023), Cyan Glow (#22D3EE), 5% Gold Badges (#D4AF37)
+   ========================================================================== */
+
+.certificates-wrapper {
+  position: relative;
+  padding: 110px 8%;
+  background: radial-gradient(circle at 80% 40%, #0b122b 0%, #05070D 85%);
+}
+
+.certificates-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 25px;
+  max-width: 1350px;
+  margin: 0 auto;
+}
+
+.cert-card {
+  background: #0B1023;
+  border: 1px solid rgba(59, 130, 246, 0.25);
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 10px 30px rgba(5, 7, 13, 0.7);
+}
+
+.cert-card:hover {
+  border-color: var(--accent-cyan);
+  transform: translateY(-8px);
+  box-shadow: 0 18px 40px rgba(34, 211, 238, 0.35), 0 0 20px rgba(124, 58, 237, 0.2);
+  background: #111836;
+}
+
+.cert-preview-box {
+  position: relative;
+  width: 100%;
+  height: 160px;
+  background: radial-gradient(circle, #111836 0%, #05070D 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(59, 130, 246, 0.2);
+}
+
+/* 5% Luxury Gold Accent on Achievement Icons */
+.cert-badge-icon {
+  font-size: 3rem;
+  color: var(--gold-primary);
+  filter: drop-shadow(0 0 15px rgba(212, 175, 55, 0.6)) drop-shadow(0 0 25px rgba(34, 211, 238, 0.4));
+  transition: transform 0.4s ease;
+}
+
+.cert-card:hover .cert-badge-icon {
+  transform: scale(1.15) rotate(8deg);
+}
+
+.cert-body {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.cert-title {
+  font-family: 'Cinzel', serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  letter-spacing: 0.06em;
+  margin-bottom: 6px;
+  line-height: 1.3;
+}
+
+.cert-issuer {
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.82rem;
+  color: var(--accent-cyan);
+  margin-bottom: 14px;
+}
+
+.cert-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: auto;
+}
+
+.btn-cert {
+  flex: 1;
+  padding: 8px 0;
+  border-radius: 4px;
+  font-family: 'Cinzel', serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-cert-gold {
+  background: rgba(212, 175, 55, 0.12);
+  border: 1px solid var(--gold-primary);
+  color: var(--gold-secondary);
+}
+
+.btn-cert-gold:hover {
+  background: var(--gold-primary);
+  color: #05070D;
+  box-shadow: 0 0 18px rgba(212, 175, 55, 0.6), 0 0 30px rgba(34, 211, 238, 0.4);
+}
+
+@media (max-width: 1100px) {
+  .certificates-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 580px) {
+  .certificates-grid {
+    grid-template-columns: 1fr;
+  }
+}

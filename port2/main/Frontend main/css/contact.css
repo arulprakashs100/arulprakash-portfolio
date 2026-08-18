@@ -1,0 +1,149 @@
+/* ==========================================================================
+   PART 10 - ANIME AURA CONTACT SECTION STYLES
+   Theme: Blue & Purple Mesh (#0B1023 + #121838), Cyan Focus (#22D3EE), Electric Gradient
+   ========================================================================== */
+
+.contact-wrapper {
+  position: relative;
+  padding: 110px 8%;
+  background: radial-gradient(circle at 80% 60%, #121838 0%, #05070D 85%);
+}
+
+.contact-container.minimal-contact {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+  max-width: 650px;
+  margin: 0 auto;
+}
+
+/* Contact Info Cards Side */
+.contact-info-col {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+}
+
+.contact-info-card {
+  background: rgba(11, 16, 35, 0.85);
+  border: 1px solid rgba(59, 130, 246, 0.25);
+  border-radius: 16px;
+  padding: 20px 24px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 10px 25px rgba(5, 7, 13, 0.6);
+  text-decoration: none;
+  backdrop-filter: blur(12px);
+}
+
+.contact-info-card:hover {
+  border-color: var(--accent-cyan);
+  transform: translateY(-4px);
+  box-shadow: 0 15px 35px rgba(59, 130, 246, 0.35), 0 0 20px rgba(34, 211, 238, 0.2);
+  background: rgba(17, 24, 54, 0.95);
+}
+
+.contact-card-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(59, 130, 246, 0.15);
+  border: 1px solid var(--primary-glow);
+  color: var(--accent-cyan);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  flex-shrink: 0;
+  box-shadow: 0 0 14px rgba(59, 130, 246, 0.3);
+  transition: all 0.3s ease;
+}
+
+.contact-info-card:hover .contact-card-icon {
+  box-shadow: 0 0 20px var(--accent-cyan);
+  background: rgba(34, 211, 238, 0.2);
+  color: #fff;
+}
+
+.contact-card-icon svg {
+  width: 22px;
+  height: 22px;
+  fill: currentColor;
+}
+
+.contact-card-label {
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: #9CA3AF;
+  letter-spacing: 0.15em;
+  margin-bottom: 4px;
+}
+
+.contact-card-val {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #F8FAFC;
+  word-break: break-all;
+}
+
+/* Action Wrapper & Button */
+.contact-action-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  margin-top: 10px;
+}
+
+.btn-send-msg {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 48px;
+  border: none;
+  border-radius: 30px;
+  background: linear-gradient(135deg, #3B82F6 0%, #7C3AED 100%);
+  color: #FFFFFF;
+  font-family: 'Cinzel', serif;
+  font-size: 0.95rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 0 25px rgba(59, 130, 246, 0.5), 0 0 40px rgba(124, 58, 237, 0.3);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-send-msg:hover {
+  transform: translateY(-3px) scale(1.02);
+  background: linear-gradient(135deg, #7C3AED 0%, #3B82F6 100%);
+  box-shadow: 0 10px 35px rgba(124, 58, 237, 0.6), 0 0 50px rgba(34, 211, 238, 0.6);
+  color: #FFFFFF;
+}
+
+.contact-tagline {
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.9rem;
+  color: #9CA3AF;
+  font-weight: 300;
+  letter-spacing: 0.05em;
+  opacity: 0.8;
+}
+
+/* Scroll Reveal Animations */
+.scroll-reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.contact-wrapper.visible .scroll-reveal {
+  opacity: 1;
+  transform: translateY(0);
+}

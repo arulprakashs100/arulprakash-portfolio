@@ -1,0 +1,419 @@
+/* ==========================================================================
+   PART 6 - SINGLE REAL ORGANIC KNOWLEDGE TREE
+   Theme: Majestic Organic Tree, Round Fruits, Hover Tooltips
+   ========================================================================== */
+
+.projects-wrapper {
+  position: relative;
+  padding: 110px 0; 
+  /* Dark navy mystical gradient */
+  background: radial-gradient(circle at 50% 100%, #080b1a 0%, #030408 100%);
+  overflow: hidden;
+}
+
+/* Subtle noise texture */
+.projects-wrapper::after {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: url('data:image/svg+xml;utf8,<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><filter id="noiseFilter"><feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(%23noiseFilter)"/></svg>');
+  opacity: 0.03;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.section-title-wrapper {
+  text-align: center;
+  margin-bottom: 40px;
+  position: relative;
+  z-index: 10;
+}
+
+.tech-tree-container {
+  position: relative;
+  width: 100%;
+  max-width: 1200px;
+  height: 1000px;
+  margin: 0 auto;
+  z-index: 2;
+}
+
+/* --- Environmental Effects --- */
+
+.tree-bg-glow {
+  position: absolute;
+  top: 70%;
+  left: 50%;
+  width: 1000px;
+  height: 800px;
+  background: radial-gradient(circle, rgba(124, 58, 237, 0.15) 0%, rgba(34, 211, 238, 0.08) 40%, transparent 70%);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.blue-fog {
+  position: absolute;
+  bottom: -100px;
+  left: -20%;
+  width: 140%;
+  height: 500px;
+  background: radial-gradient(ellipse at bottom, rgba(34, 211, 238, 0.15) 0%, transparent 70%);
+  filter: blur(40px);
+  animation: driftFog 12s infinite alternate ease-in-out;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.purple-mist {
+  position: absolute;
+  bottom: 0;
+  right: -20%;
+  width: 120%;
+  height: 600px;
+  background: radial-gradient(ellipse at center, rgba(168, 85, 247, 0.15) 0%, transparent 70%);
+  filter: blur(60px);
+  animation: driftMist 15s infinite alternate ease-in-out;
+  pointer-events: none;
+  z-index: 1;
+}
+
+@keyframes driftFog {
+  0% { transform: translateX(-5%); }
+  100% { transform: translateX(5%); }
+}
+@keyframes driftMist {
+  0% { transform: translateY(10%) translateX(5%); }
+  100% { transform: translateY(-5%) translateX(-5%); }
+}
+
+/* Light Rays */
+.light-rays {
+  position: absolute;
+  top: -200px;
+  left: 0;
+  width: 100%;
+  height: 1200px;
+  background: repeating-linear-gradient(45deg, transparent, transparent 100px, rgba(224, 242, 254, 0.03) 100px, rgba(224, 242, 254, 0.03) 200px);
+  filter: blur(10px);
+  opacity: 0.5;
+  animation: raySweep 20s infinite linear;
+  pointer-events: none;
+  z-index: 2;
+}
+
+@keyframes raySweep {
+  0% { background-position: 0 0; }
+  100% { background-position: 1000px 1000px; }
+}
+
+/* Tiny stars / particles */
+.tree-particles { display: none; }
+
+.fireflies-container, .holographic-leaves-container {
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  z-index: 5;
+  pointer-events: none;
+}
+
+/* Fireflies */
+.firefly {
+  position: absolute;
+  width: 3px; height: 3px;
+  background: #22D3EE;
+  border-radius: 50%;
+  box-shadow: 0 0 8px 2px #22D3EE;
+  opacity: 0;
+  animation: floatFirefly 15s ease-in-out infinite alternate;
+}
+@keyframes floatFirefly {
+  0% { transform: translate(0, 0) scale(1); opacity: 0; }
+  20% { opacity: 0.8; }
+  80% { opacity: 0.5; }
+  100% { transform: translate(150px, -150px) scale(1.5); opacity: 0; }
+}
+
+/* Holographic Falling Leaves */
+.holo-leaf {
+  position: absolute;
+  width: 12px; height: 12px;
+  background: rgba(34, 211, 238, 0.4);
+  box-shadow: 0 0 10px rgba(34, 211, 238, 0.8);
+  border-radius: 0 12px 0 12px;
+  opacity: 0;
+  animation: fallLeaf linear forwards;
+}
+@keyframes fallLeaf {
+  0% { transform: translate(0, 0) rotate(0deg); opacity: 0; }
+  10% { opacity: 1; }
+  25% { transform: translate(-30px, 150px) rotate(45deg); }
+  50% { transform: translate(20px, 300px) rotate(90deg); }
+  75% { transform: translate(-40px, 450px) rotate(135deg); opacity: 0.8; }
+  100% { transform: translate(10px, 600px) rotate(180deg); opacity: 0; }
+}
+
+/* --- SVG Single Real Tree --- */
+
+.tech-tree-svg {
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  z-index: 3;
+  overflow: visible;
+  transform-origin: bottom center;
+  transition: transform 0.5s ease;
+}
+
+.tech-tree-container.active .tech-tree-svg {
+  animation: swayTree 10s ease-in-out infinite alternate;
+}
+
+@keyframes swayTree {
+  0% { transform: rotate(-0.5deg) skewX(-0.5deg); }
+  100% { transform: rotate(0.5deg) skewX(0.5deg); }
+}
+
+/* Organic Tree Branches */
+.neural-branch {
+  fill: none;
+  stroke: url(#tree-grad);
+  stroke-linecap: round;
+  opacity: 0.9;
+  /* Drawing animation mechanics */
+  stroke-dasharray: 2000;
+  stroke-dashoffset: 2000;
+  transition: stroke-dashoffset 2.5s ease-out, filter 0.3s ease, stroke 0.3s ease;
+}
+
+.tech-tree-container.visible .neural-branch {
+  stroke-dashoffset: 0;
+}
+
+/* Hover Path Highlighting (Overrides default flow) */
+.neural-branch.active-flow {
+  stroke: #22D3EE !important;
+  stroke-width: calc(inherit + 2px);
+  filter: drop-shadow(0 0 15px #22D3EE) drop-shadow(0 0 30px #7C3AED);
+  stroke-dasharray: 8 20 !important;
+  animation: rapidChakraFlow 0.3s linear infinite !important;
+  z-index: 15;
+}
+@keyframes rapidChakraFlow {
+  0% { stroke-dashoffset: 28; }
+  100% { stroke-dashoffset: 0; }
+}
+
+/* --- Hanging Project Fruits (Round) --- */
+
+#fruits-container {
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  z-index: 20;
+  pointer-events: none; /* Let container be passthrough */
+}
+
+.fruit {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: auto;
+  cursor: pointer;
+  z-index: 20;
+  transform: translate(-50%, -50%) scale(0);
+  transition: transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.tech-tree-container.visible .fruit {
+  transform: translate(-50%, -50%) scale(1);
+}
+
+/* Pendulum Swing applied after bloom */
+@keyframes pendulumSwing {
+  0% { transform: translate(-50%, -50%) rotate(-5deg); }
+  100% { transform: translate(-50%, -50%) rotate(5deg); }
+}
+.tech-tree-container.active .fruit:not(:hover) {
+  animation: pendulumSwing 4s ease-in-out infinite alternate;
+}
+
+/* Round Fruit Styling */
+.tech-tree-container {
+  height: 1000px;
+  overflow: hidden;
+  background: radial-gradient(circle at center, #0B1023 0%, #05070D 100%);
+  border-radius: 20px;
+  border: 1px solid rgba(34, 211, 238, 0.1);
+  box-shadow: 0 0 40px rgba(5, 7, 13, 0.8) inset;
+}
+
+/* --- Project Tree Description --- */
+.project-tree-description {
+  position: absolute;
+  top: 60px;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  z-index: 10;
+  width: 90%;
+  max-width: 650px;
+  pointer-events: none; /* so it doesn't block hover on branches */
+}
+
+.project-tree-description h3 {
+  font-family: 'Cinzel', serif;
+  font-size: 1.6rem;
+  color: #22D3EE;
+  margin-bottom: 12px;
+  text-shadow: 0 0 15px rgba(34, 211, 238, 0.6);
+  letter-spacing: 2px;
+}
+
+.project-tree-description p {
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.95rem;
+  color: #9CA3AF;
+  line-height: 1.6;
+}
+
+.node-core {
+  position: relative;
+  width: 50px; height: 50px;
+  border-radius: 50%;
+  border: 2px solid rgba(255,255,255,0.8);
+  z-index: 3;
+  transition: all 0.3s ease;
+}
+
+.node-pulse {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 65px; height: 65px;
+  border-radius: 50%;
+  animation: pulseFruit 2s infinite;
+  opacity: 0.6;
+  z-index: 0;
+  pointer-events: none;
+}
+@keyframes pulseFruit {
+  0% { transform: translate(-50%, -50%) scale(0.8); opacity: 0.8; }
+  100% { transform: translate(-50%, -50%) scale(1.6); opacity: 0; }
+}
+
+/* Category Colors (Rich Radial Gradients) */
+.category-java .node-core { background: radial-gradient(circle at 30% 30%, #fff, #22D3EE); box-shadow: 0 0 25px #22D3EE; }
+.category-java .node-pulse { background: radial-gradient(circle, rgba(34,211,238,0.6) 0%, transparent 70%); }
+
+.category-spring .node-core { background: radial-gradient(circle at 30% 30%, #fff, #3B82F6); box-shadow: 0 0 25px #3B82F6; }
+.category-spring .node-pulse { background: radial-gradient(circle, rgba(59,130,246,0.6) 0%, transparent 70%); }
+
+.category-frontend .node-core { background: radial-gradient(circle at 30% 30%, #fff, #7DD3FC); box-shadow: 0 0 25px #7DD3FC; }
+.category-frontend .node-pulse { background: radial-gradient(circle, rgba(125,211,252,0.6) 0%, transparent 70%); }
+
+.category-ai .node-core { background: radial-gradient(circle at 30% 30%, #fff, #EC4899); box-shadow: 0 0 25px #EC4899; }
+.category-ai .node-pulse { background: radial-gradient(circle, rgba(236,72,153,0.6) 0%, transparent 70%); }
+
+.category-robotics .node-core { background: radial-gradient(circle at 30% 30%, #fff, #A855F7); box-shadow: 0 0 25px #A855F7; }
+.category-robotics .node-pulse { background: radial-gradient(circle, rgba(168,85,247,0.6) 0%, transparent 70%); }
+
+.category-iot .node-core { background: radial-gradient(circle at 30% 30%, #fff, #10B981); box-shadow: 0 0 25px #10B981; }
+.category-iot .node-pulse { background: radial-gradient(circle, rgba(16,185,129,0.6) 0%, transparent 70%); }
+
+.category-portfolio .node-core { background: radial-gradient(circle at 30% 30%, #fff, #FBBF24); box-shadow: 0 0 25px #FBBF24; }
+.category-portfolio .node-pulse { background: radial-gradient(circle, rgba(251,191,36,0.6) 0%, transparent 70%); }
+
+
+/* --- Hover Tooltip (The new interaction) --- */
+
+.fruit-tooltip {
+  position: absolute;
+  top: -160px; /* Above the fruit */
+  left: 50%;
+  transform: translateX(-50%) translateY(20px) scale(0.8);
+  width: 220px;
+  background: rgba(8, 11, 26, 0.95);
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 16px;
+  padding: 12px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.8), 0 0 20px currentColor;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none; /* Let hover pass through if needed, but since it's a child of .fruit it stays hovered */
+}
+
+/* Tooltip arrow */
+.fruit-tooltip::after {
+  content: "";
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-width: 8px 8px 0;
+  border-style: solid;
+  border-color: rgba(255,255,255,0.2) transparent transparent transparent;
+}
+
+.fruit-tooltip img {
+  width: 100%;
+  height: 90px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 8px;
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+.fruit-tooltip h4 {
+  color: #fff;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.8rem;
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.tooltip-github-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  background: linear-gradient(135deg, #3B82F6 0%, #A855F7 100%);
+  color: #fff;
+  text-decoration: none;
+  font-family: 'Cinzel', serif;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  width: 100%;
+  text-transform: uppercase;
+}
+.tooltip-github-btn:hover {
+  box-shadow: 0 0 15px rgba(168, 85, 247, 0.6);
+  transform: translateY(-2px);
+}
+
+/* On Fruit Hover */
+.fruit:hover { z-index: 60; }
+.fruit:hover .node-core { transform: scale(1.15); border-color: #fff; box-shadow: 0 0 40px currentColor; }
+.fruit:hover .fruit-tooltip {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(0) scale(1);
+  pointer-events: auto; /* Allow clicking the link */
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .tech-tree-container { height: 850px; }
+}
+@media (max-width: 768px) {
+  .tech-tree-container { height: 750px; }
+  .node-core { width: 40px; height: 40px; }
+}

@@ -1,0 +1,432 @@
+/* ==========================================================================
+   PREMIUM ENERGY SPHERE STYLES
+   Theme: Deep Space Black (#05070D), Electric Blue (#3B82F6), Neon Purple (#7C3AED), Cyan (#22D3EE), White (#F8FAFC)
+   ========================================================================== */
+
+:root {
+  --bg-dark: #05070D;
+  --primary-blue: #3B82F6;
+  --secondary-purple: #7C3AED;
+  --accent-cyan: #22D3EE;
+  --core-white: #F8FAFC;
+  --glow-blue: rgba(59, 130, 246, 0.7);
+  --glow-purple: rgba(124, 58, 237, 0.6);
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg-dark);
+  color: #FFFFFF;
+  font-family: 'Poppins', sans-serif;
+  overflow: hidden;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* ==========================================================================
+   SPACE BACKGROUND (Stars & Nebula Glows)
+   ========================================================================== */
+.space-background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.nebula-glow-blue {
+  position: absolute;
+  top: 20%;
+  left: 15%;
+  width: 600px;
+  height: 600px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(59, 130, 246, 0.15) 0%, transparent 70%);
+  filter: blur(80px);
+  pointer-events: none;
+}
+
+.nebula-glow-purple {
+  position: absolute;
+  bottom: 15%;
+  right: 15%;
+  width: 700px;
+  height: 700px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(124, 58, 237, 0.15) 0%, transparent 70%);
+  filter: blur(100px);
+  pointer-events: none;
+}
+
+#space-stars {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   ENERGY SPHERE COMPONENT STYLES
+   ========================================================================== */
+.energy-sphere-wrapper {
+  position: relative;
+  z-index: 2;
+  perspective: 1000px;
+}
+
+.energy-sphere-container {
+  position: relative;
+  width: 400px;
+  height: 400px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform-style: preserve-3d;
+  animation: sphereFloat 6s ease-in-out infinite alternate;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Layer 8: Soft Radial Glow Backdrop */
+.sphere-layer-radial-glow {
+  position: absolute;
+  width: 125%;
+  height: 125%;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--glow-blue) 0%, var(--glow-purple) 50%, transparent 80%);
+  filter: blur(40px);
+  z-index: 1;
+  pointer-events: none;
+  animation: glowPulse 4s ease-in-out infinite alternate;
+}
+
+/* Layer 7: Transparent Smoke Aura */
+.sphere-layer-smoke {
+  position: absolute;
+  width: 108%;
+  height: 108%;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, rgba(34, 211, 238, 0.1), rgba(124, 58, 237, 0.05), rgba(59, 130, 246, 0.1), rgba(34, 211, 238, 0.1));
+  filter: blur(18px);
+  z-index: 2;
+  pointer-events: none;
+  animation: rotateCW 24s linear infinite;
+}
+
+/* Layer 6: Procedural Lightning Canvas */
+.sphere-lightning {
+  position: absolute;
+  top: -10%;
+  left: -10%;
+  width: 120%;
+  height: 120%;
+  z-index: 3;
+  pointer-events: none;
+}
+
+/* Layer 5: Orbiting Particles Canvas */
+.sphere-particles {
+  position: absolute;
+  top: -15%;
+  left: -15%;
+  width: 130%;
+  height: 130%;
+  z-index: 4;
+  pointer-events: none;
+}
+
+/* Layer 4: Plasma Energy Waves */
+.sphere-layer-plasma {
+  position: absolute;
+  width: 105%;
+  height: 105%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(34, 211, 238, 0.22) 0%, rgba(59, 130, 246, 0.1) 50%, transparent 75%);
+  filter: blur(12px) url('#chakra-leakage-filter');
+  z-index: 2;
+  pointer-events: none;
+  animation: plasmaPulse 2.2s ease-in-out infinite alternate;
+}
+
+/* Layer 3: Purple Plasma Ring (CCW) */
+.sphere-layer-purple-ring {
+  position: absolute;
+  width: 102%;
+  height: 102%;
+  border-radius: 50%;
+  border: 2px solid rgba(124, 58, 237, 0.75);
+  box-shadow: 0 0 30px rgba(124, 58, 237, 0.65), inset 0 0 20px rgba(124, 58, 237, 0.35);
+  z-index: 3;
+  pointer-events: none;
+  animation: rotateCCW 14s linear infinite;
+}
+
+/* Layer 2: Swirling Electric Blue Ring (CW) */
+.sphere-layer-blue-ring {
+  position: absolute;
+  width: 95%;
+  height: 95%;
+  border-radius: 50%;
+  border: 2px dashed rgba(59, 130, 246, 0.8);
+  box-shadow: 0 0 25px rgba(59, 130, 246, 0.5);
+  z-index: 3;
+  pointer-events: none;
+  animation: rotateCW 18s linear infinite;
+}
+
+/* Layer 1: Glowing Blue-White Energy Core */
+.sphere-core-container {
+  position: relative;
+  width: 78%;
+  height: 78%;
+  border-radius: 50%;
+  z-index: 5;
+  background: radial-gradient(circle, var(--core-white) 0%, var(--primary-blue) 40%, var(--secondary-purple) 80%, var(--bg-dark) 100%);
+  box-shadow: 
+    0 0 50px rgba(59, 130, 246, 0.95),
+    0 0 80px rgba(124, 58, 237, 0.8),
+    inset 0 0 35px rgba(255, 255, 255, 0.95);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  transition: all 0.4s ease;
+}
+
+/* Connections Canvas */
+.sphere-connections {
+  position: absolute;
+  top: -15%;
+  left: -15%;
+  width: 130%;
+  height: 130%;
+  z-index: 4;
+  pointer-events: none;
+}
+
+/* Capsules Orbit Wrapper */
+.capsules-orbit-wrapper {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 6; /* Draw in front of core */
+}
+
+/* Tech Capsule Pill styling */
+.tech-capsule {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: rgba(11, 16, 35, 0.7);
+  border: 1.5px solid rgba(59, 130, 246, 0.35);
+  box-shadow: 0 0 15px rgba(59, 130, 246, 0.15), inset 0 0 10px rgba(59, 130, 246, 0.05);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #FFFFFF;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  pointer-events: auto;
+  user-select: none;
+  transform-style: preserve-3d;
+  transition: 
+    transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    opacity 0.35s ease;
+}
+
+/* Capsule Hover State */
+.tech-capsule:hover {
+  transform: scale(1.15) !important;
+  border-color: var(--accent-cyan);
+  box-shadow: 0 0 25px rgba(34, 211, 238, 0.6), inset 0 0 10px rgba(34, 211, 238, 0.15);
+  z-index: 100 !important;
+}
+
+/* Capsule icon animation or style */
+.tech-capsule-icon {
+  font-size: 1.1rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.4s ease;
+}
+
+.tech-capsule:hover .tech-capsule-icon {
+  transform: rotate(15deg) scale(1.1);
+}
+
+/* Custom Technology Tooltip styling */
+.tech-tooltip {
+  position: absolute;
+  bottom: 120%;
+  left: 50%;
+  transform: translateX(-50%) translateY(10px);
+  padding: 6px 12px;
+  border-radius: 6px;
+  background: rgba(5, 7, 13, 0.95);
+  border: 1px solid var(--accent-cyan);
+  box-shadow: 0 0 15px rgba(34, 211, 238, 0.35);
+  color: var(--accent-cyan);
+  font-size: 0.72rem;
+  font-weight: 500;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.tech-capsule:hover .tech-tooltip {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.energy-core {
+  width: 82%;
+  height: 82%;
+  border-radius: 50%;
+  background: radial-gradient(circle, #FFFFFF 0%, rgba(34, 211, 238, 0.95) 30%, rgba(59, 130, 246, 0.4) 65%, transparent 100%);
+  filter: blur(5px);
+  animation: corePulse 2s ease-in-out infinite alternate;
+}
+
+.energy-core-pulse {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.95);
+  box-shadow: 0 0 35px rgba(34, 211, 238, 0.95), inset 0 0 20px rgba(59, 130, 246, 0.85);
+  animation: coreRadialExpand 2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  pointer-events: none;
+}
+
+.energy-core-sparkle {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: conic-gradient(from 0deg, transparent 0%, rgba(248, 250, 252, 0.5) 25%, transparent 50%, rgba(34, 211, 238, 0.5) 75%, transparent 100%);
+  filter: blur(2px);
+  mix-blend-mode: color-dodge;
+  animation: rotateCW 7s linear infinite;
+  pointer-events: none;
+}
+
+/* Proximity Tilt Coordinates */
+.energy-sphere-container:hover {
+  transform: scale(1.06) rotateX(var(--tiltX, 0deg)) rotateY(var(--tiltY, 0deg));
+}
+
+.energy-sphere-container:hover .sphere-core-container {
+  box-shadow: 
+    0 0 75px rgba(34, 211, 238, 1),
+    0 0 115px rgba(59, 130, 246, 0.95),
+    inset 0 0 45px rgba(255, 255, 255, 1);
+}
+
+/* Floating Spark Elements */
+.floating-spark {
+  position: absolute;
+  color: var(--accent-cyan);
+  font-size: 1.2rem;
+  pointer-events: none;
+  text-shadow: 0 0 15px var(--primary-blue);
+  animation: floatDecor 4s ease-in-out infinite alternate;
+}
+
+.fs-1 { top: -10px; left: 20%; animation-delay: 0s; }
+.fs-2 { top: 30%; right: -25px; font-size: 1.5rem; color: var(--secondary-purple); animation-delay: 0.8s; }
+.fs-3 { bottom: 10px; left: 10%; font-size: 1rem; animation-delay: 1.5s; }
+.fs-4 { bottom: 40%; left: -30px; font-size: 1.4rem; color: var(--secondary-purple); animation-delay: 2.2s; }
+
+/* ==========================================================================
+   ANIMATIONS & KEYFRAMES
+   ========================================================================== */
+@keyframes sphereFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-12px); }
+}
+
+@keyframes rotateCW {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes rotateCCW {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(-360deg); }
+}
+
+@keyframes glowPulse {
+  0% { opacity: 0.65; transform: scale(0.97); }
+  100% { opacity: 1; transform: scale(1.03); }
+}
+
+@keyframes plasmaPulse {
+  0% { transform: scale(0.98); opacity: 0.7; }
+  100% { transform: scale(1.03); opacity: 1; }
+}
+
+@keyframes corePulse {
+  0% { transform: scale(0.9); opacity: 0.8; filter: blur(5px); }
+  100% { transform: scale(1.05); opacity: 1; filter: blur(2px); }
+}
+
+@keyframes coreRadialExpand {
+  0% { transform: scale(0.85); opacity: 1; }
+  100% { transform: scale(1.22); opacity: 0; }
+}
+
+@keyframes floatDecor {
+  0% { transform: translateY(0) rotate(0deg); }
+  100% { transform: translateY(-12px) rotate(12deg); }
+}
+
+/* Dynamic Outward Expanding Shockwave */
+.sphere-shockwave {
+  position: absolute;
+  width: 78%;
+  height: 78%;
+  border-radius: 50%;
+  border: 1.5px solid rgba(34, 211, 238, 0.7);
+  box-shadow: 
+    0 0 20px rgba(59, 130, 246, 0.6), 
+    inset 0 0 15px rgba(34, 211, 238, 0.3);
+  pointer-events: none;
+  z-index: 1;
+  transform: translateZ(0) scale(0.9);
+  opacity: 1;
+  animation: shockwaveExpand 1.6s cubic-bezier(0.1, 0.8, 0.3, 1) forwards;
+}
+
+@keyframes shockwaveExpand {
+  0% {
+    transform: translateZ(0) scale(0.9);
+    opacity: 0.9;
+    filter: blur(0px);
+  }
+  50% {
+    opacity: 0.6;
+    border-color: rgba(124, 58, 237, 0.6);
+    box-shadow: 0 0 30px rgba(124, 58, 237, 0.5);
+  }
+  100% {
+    transform: translateZ(0) scale(1.65);
+    opacity: 0;
+    filter: blur(8px);
+  }
+}

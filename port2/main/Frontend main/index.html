@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Arul Prakash - Java Full Stack Developer Portfolio">
+  <meta name="theme-color" content="#05070D">
+  <title>Arul Prakash | Java Full Stack Developer</title>
+  
+  <!-- Master Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Top Scroll Progress Bar -->
+  <div id="scroll-progress-fill"></div>
+
+  <!-- Global Particle Canvas, Ambient Floating Glow Circles & Grain Overlay -->
+  <canvas id="bg-canvas-main"></canvas>
+  <div class="bg-glow-blob blob-gold-1"></div>
+  <div class="bg-glow-blob blob-gold-2"></div>
+  <div class="bg-glow-blob blob-gold-3"></div>
+  <div class="bg-noise-overlay"></div>
+
+  <!-- Custom Glowing Cursor -->
+  <div id="cursor-dot" class="custom-cursor-dot"></div>
+  <div id="cursor-ring" class="custom-cursor-ring"></div>
+
+  <!-- Floating Back To Top Button -->
+  <button id="back-to-top" aria-label="Back To Top">
+    <svg viewBox="0 0 24 24"><path d="M7.41 15.41L12 10.83l4.59 4.58L18 14l-6-6-6 6z"/></svg>
+  </button>
+
+  <!-- ==========================================================================
+       PART 1: ANIME AURA LOADER OVERLAY (4 CONCENTRIC RINGS & SHINE)
+       ========================================================================== -->
+  <div id="loader-overlay">
+    <canvas id="particles-canvas"></canvas>
+
+    <div class="loader-content">
+      <!-- 4 Concentric Animated Rings -->
+      <div class="logo-rings-wrapper">
+        <div class="ring-outer"></div>
+        <div class="ring-middle"></div>
+        <div class="ring-particle"></div>
+        <div class="ring-inner-pulse"></div>
+        
+        <div class="logo-box">
+          <img 
+            src="logo/Gold Luxury Initial Logo.png" 
+            alt="Anime Aura Logo" 
+            class="loader-logo-img"
+            onerror="this.style.display='none'; document.getElementById('svg-fallback-logo').style.display='block';"
+          >
+          <svg id="svg-fallback-logo" class="loader-logo-fallback" style="display:none;" viewBox="0 0 100 100">
+            <defs>
+              <linearGradient id="aura-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#22D3EE" />
+                <stop offset="50%" stop-color="#3B82F6" />
+                <stop offset="100%" stop-color="#D4AF37" />
+              </linearGradient>
+            </defs>
+            <path d="M50 15 L80 32 L80 68 L50 85 L20 68 L20 32 Z" fill="none" stroke="url(#aura-grad)" stroke-width="2.5" />
+            <text x="50" y="58" font-family="'Cinzel', serif" font-size="28" font-weight="700" text-anchor="middle" fill="url(#aura-grad)">AP</text>
+          </svg>
+        </div>
+      </div>
+
+      <div class="loader-title-group">
+        <span class="loader-tagline">Crafting Digital Experiences</span>
+        <h1 class="loader-title">Welcome To My Portfolio</h1>
+      </div>
+
+      <div class="loader-progress-box">
+        <span class="loader-status-text">Initializing Experience</span>
+        <div class="loader-bar-track">
+          <div id="loader-bar-fill" class="loader-bar-fill"></div>
+        </div>
+        <span id="loader-percentage-num" class="loader-percentage">0%</span>
+      </div>
+    </div>
+
+    <div class="loader-bottom-accent"></div>
+  </div>
+
+  <!-- ==========================================================================
+       MAIN PORTFOLIO CONTAINER (Fades & slides up post-loader)
+       ========================================================================== -->
+  <div id="homepage">
+
+    <!-- ==========================================================================
+         PART 3: PREMIUM NAVIGATION BAR
+         ========================================================================== -->
+    <header class="navbar">
+      <div class="nav-container">
+        
+        <a href="#home" class="nav-brand-group">
+          <div class="nav-logo-box">
+            <img src="logo/Gold Luxury Initial Logo.png" alt="Logo" class="nav-logo-img" onerror="this.style.display='none'">
+          </div>
+          <span class="nav-logo-text">AP</span>
+        </a>
+
+        <nav>
+          <ul class="nav-menu-desktop">
+            <li><a href="#home" class="nav-link active">Home</a></li>
+            <li><a href="#about" class="nav-link">About</a></li>
+            <li><a href="#skills" class="nav-link">Skills</a></li>
+            <li><a href="#projects" class="nav-link">Projects</a></li>
+            <li><a href="#experience" class="nav-link">Experience</a></li>
+            <li><a href="#contact" class="nav-link">Contact</a></li>
+          </ul>
+        </nav>
+
+        <div class="nav-actions-group">
+          <button id="hamburger-btn" class="nav-hamburger-btn" aria-label="Toggle Navigation Menu">
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+          </button>
+        </div>
+
+      </div>
+    </header>
+
+    <!-- Mobile Drawer Overlay -->
+    <div id="drawer-overlay" class="mobile-drawer-overlay"></div>
+    <aside id="mobile-drawer" class="mobile-menu-drawer">
+      <ul class="mobile-nav-list">
+        <li><a href="#home" class="mobile-nav-link active">Home <span>→</span></a></li>
+        <li><a href="#about" class="mobile-nav-link">About <span>→</span></a></li>
+        <li><a href="#skills" class="mobile-nav-link">Skills <span>→</span></a></li>
+        <li><a href="#projects" class="mobile-nav-link">Projects <span>→</span></a></li>
+        <li><a href="#experience" class="mobile-nav-link">Experience <span>→</span></a></li>
+        <li><a href="#contact" class="mobile-nav-link">Contact <span>→</span></a></li>
+      </ul>
+      <div class="mobile-drawer-footer">
+        <a href="resume/arul1.pdf" target="_blank" rel="noopener" class="btn-nav-resume" style="width:100%; text-align:center;">View Resume</a>
+      </div>
+    </aside>
+
+    <!-- ==========================================================================
+         PART 2: HERO SECTION
+         ========================================================================== -->
+    <section id="home" class="hero-wrapper">
+      <div class="bg-glow-blob blob-gold-1"></div>
+      <div class="bg-glow-blob blob-gold-2"></div>
+      <div class="bg-grid-overlay"></div>
+      <canvas id="hero-stars-canvas"></canvas>
+      <div class="hero-glow-orb"></div>
+
+      <div class="hero-content-grid">
+        <div class="hero-text-col">
+          <div class="hero-greeting"><span>👋 Hello, I'm</span></div>
+          <h1 class="hero-name">ARUL PRAKASH</h1>
+          <div class="hero-typing-box">
+            <span class="typing-prefix">I am a </span>
+            <span id="typing-dynamic-text" class="typing-dynamic-text"></span>
+            <span class="typing-cursor"></span>
+          </div>
+          <p class="hero-tagline">ECE Student | Robotics Enthusiast</p>
+          <p class="hero-bio">Passionate Java Developer building modern web applications and innovative robotic solutions.</p>
+          <div class="hero-cta-group">
+            <a href="#projects" class="btn-primary-gold">View Projects <svg viewBox="0 0 24 24"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8-8-8z"/></svg></a>
+            <a href="resume/arul1.pdf" target="_blank" rel="noopener" class="btn-secondary-outline" id="download-resume-btn">View Resume</a>
+          </div>
+        </div>
+
+        <div class="hero-visual-col">
+          <div class="energy-portal-container" id="energy-portal">
+            <!-- Layer 8: Soft radial glow behind -->
+            <div class="portal-layer-radial-glow"></div>
+            
+            <!-- Layer 7: Transparent smoke aura -->
+            <div class="portal-layer-smoke"></div>
+            
+            <!-- Layer 6: Lightning arcs canvas -->
+            <canvas id="portal-lightning-canvas" class="portal-lightning"></canvas>
+
+            <!-- Layer 5: Orbiting particles canvas -->
+            <canvas id="portal-particles-canvas" class="portal-particles"></canvas>
+            
+            <!-- Layer 4: Plasma energy waves -->
+            <div class="portal-layer-plasma"></div>
+            
+            <!-- Layer 3: Purple energy ring (CCW, 12s) -->
+            <div class="portal-layer-purple-ring"></div>
+            
+            <!-- Layer 2: Rotating chakra ring (CW, 18s) -->
+            <div class="portal-layer-blue-ring"></div>
+            
+            <!-- Connection Lines Canvas (between core and capsules) -->
+            <canvas id="portal-connections-canvas" class="portal-connections"></canvas>
+
+            <!-- Layer 1 / Center Core: Pure glowing blue-white energy core -->
+            <div class="portal-core-container">
+              <div class="energy-core-sparkle"></div>
+              <div class="energy-core"></div>
+              <div class="energy-core-pulse"></div>
+            </div>
+            
+            <!-- Container for orbiting technology capsules -->
+            <div class="capsules-orbit-wrapper" id="capsules-orbit-wrapper"></div>
+            
+            <!-- Decorative floating highlights -->
+            <span class="floating-element fe-1">⚡</span>
+            <span class="floating-element fe-2">🌀</span>
+            <span class="floating-element fe-3">✨</span>
+            <span class="floating-element fe-4">✦</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-stats-wrapper">
+        <div class="stat-card"><div id="stat-projects" class="stat-number">0</div><div class="stat-label">Projects</div></div>
+        <div class="stat-card"><div id="stat-internships" class="stat-number">0</div><div class="stat-label">Internships</div></div>
+        <div class="stat-card"><div id="stat-hackathons" class="stat-number">0</div><div class="stat-label">Hackathon</div></div>
+        <div class="stat-card"><div id="stat-cgpa" class="stat-number">0.0</div><div class="stat-label">CGPA</div></div>
+      </div>
+
+      <!-- Yellow Circle Items: Social Icons & Resume Button (Bottom Right) -->
+      <div class="hero-actions-dock">
+        <div class="nav-socials">
+          <a href="https://github.com/arulprakashs100" target="_blank" rel="noopener" class="social-icon-link" aria-label="GitHub">
+            <svg viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+          </a>
+          <a href="https://www.linkedin.com/in/arul-prakash-s-51a908294" target="_blank" rel="noopener" class="social-icon-link" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+          </a>
+          <a href="https://mail.google.com/mail/?view=cm&fs=1&to=arulprakashs100@gmail.com" target="_blank" rel="noopener" class="social-icon-link" aria-label="Email">
+            <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+          </a>
+        </div>
+        <a href="resume/arul1.pdf" target="_blank" rel="noopener" class="btn-nav-resume">RESUME</a>
+      </div>
+    </section>
+
+    <!-- Luxury Diamond Section Divider -->
+    <div class="luxury-divider"><span class="diamond-icon"></span></div>
+
+    <!-- ==========================================================================
+         PART 4: ABOUT ME SECTION
+         ========================================================================== -->
+    <section id="about" class="about-wrapper">
+      <div class="bg-grid-overlay"></div>
+      <div class="section-title-wrapper">
+        <span class="section-tag">01. Discovery</span>
+        <h2 class="section-heading">About Me</h2>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-visual-col">
+          <div class="about-photo-wrapper">
+            <div class="about-ring-dotted"></div>
+            <div class="about-ring-glow"></div>
+            <div class="about-img-box"><img src="profile about/arul.jpeg" alt="Arul Prakash" class="about-img"></div>
+            <span class="about-orbit-particle op-1">☁</span>
+            <span class="about-orbit-particle op-2">★</span>
+            <span class="about-orbit-particle op-3">✦</span>
+          </div>
+        </div>
+
+        <div class="about-content-col">
+          <h3 class="about-greeting-title">Hi, I'm <span>Arul Prakash</span></h3>
+          <p class="about-story-text">Hi, I'm Arul Prakash, an Electronics and Communication Engineering student with a passion for Java Full Stack Development. I enjoy building modern web applications, solving real-world problems, and continuously improving my technical skills through projects and hands-on learning.</p>
+
+          <div id="story-full" class="story-full">
+            <p>I have experience working with Java, Spring Boot, HTML, CSS, JavaScript, SQL, and PostgreSQL. I enjoy creating responsive web applications and learning new technologies that help me grow as a software developer.</p>
+            <p>Apart from software development, I have a strong interest in robotics, innovation, and problem-solving. My goal is to become a skilled Java Full Stack Developer and contribute to impactful software solutions.</p>
+          </div>
+
+          <button id="read-more-btn" class="btn-read-more">
+            <span id="read-more-label">Read More</span>
+            <svg viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
+          </button>
+
+          <div class="about-cards-row">
+            <div class="info-card">
+              <div class="card-header"><span>Education</span></div>
+              <h4 class="card-title-main">PSNA College of Engineering and Technology</h4>
+              <p class="card-subtext">Bachelor of Engineering<br>Electronics and Communication Engineering</p>
+              <span class="card-highlight">CGPA: 8.0 / 10</span>
+            </div>
+            <div class="info-card">
+              <div class="card-header"><span>Career Goal</span></div>
+              <ul class="goal-list">
+                <li class="goal-item"><span class="goal-item-dot"></span><span>Become a Java Full Stack Developer</span></li>
+                <li class="goal-item"><span class="goal-item-dot"></span><span>Build scalable web applications</span></li>
+                <li class="goal-item"><span class="goal-item-dot"></span><span>Improve my technical and problem-solving skills</span></li>
+                <li class="goal-item"><span class="goal-item-dot"></span><span>Work in a product-based software company</span></li>
+                <li class="goal-item"><span class="goal-item-dot"></span><span>Continue learning modern technologies</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="interests-wrapper">
+            <h4 class="interests-title">Personal Interests</h4>
+            <div class="interests-grid">
+              <div class="interest-chip"><span class="interest-label">Software Development</span></div>
+              <div class="interest-chip"><span class="interest-label">Robotics</span></div>
+              <div class="interest-chip"><span class="interest-label">Learning New Technologies</span></div>
+              <div class="interest-chip"><span class="interest-label">Problem Solving</span></div>
+              <div class="interest-chip"><span class="interest-label">Web Development</span></div>
+              <div class="interest-chip"><span class="interest-label">Hackathons</span></div>
+            </div>
+          </div>
+
+          <div class="about-quote-box">
+            <span class="quote-mark">“</span>
+            <p class="quote-text">Passionate about turning ideas into practical software solutions through continuous learning and innovation.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Luxury Diamond Section Divider -->
+    <div class="luxury-divider"><span class="diamond-icon"></span></div>
+
+    <!-- ==========================================================================
+         PART 5: SKILLS SECTION
+         ========================================================================== -->
+    <section id="skills" class="skills-wrapper">
+      <div class="skills-hex-pattern"></div>
+      <div class="section-title-wrapper">
+        <span class="section-tag">02. Expertise</span>
+        <h2 class="section-heading">My Skills</h2>
+      </div>
+
+      <div class="skills-categories-grid">
+        <div class="skill-category-card">
+          <div class="category-header"><span class="category-icon">⚙️</span><span>Backend Development</span></div>
+          <div class="skills-list">
+            <div class="skill-item"><div class="skill-info"><svg class="skill-tech-icon" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg><span class="skill-name">Java</span></div><div class="skill-stars">★★★★★</div></div>
+            <div class="skill-item"><div class="skill-info"><svg class="skill-tech-icon" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14.5v-9l6 4.5-6 4.5z"/></svg><span class="skill-name">Spring Boot</span></div><div class="skill-stars">★★★★<span class="empty-star">★</span></div></div>
+            <div class="skill-item"><div class="skill-info"><svg class="skill-tech-icon" viewBox="0 0 24 24"><path d="M4 6h16v12H4z"/></svg><span class="skill-name">REST API</span></div><div class="skill-stars">★★★★★</div></div>
+          </div>
+        </div>
+
+        <div class="skill-category-card">
+          <div class="category-header"><span class="category-icon">🎨</span><span>Frontend Development</span></div>
+          <div class="skills-list">
+            <div class="skill-item"><div class="skill-info"><svg class="skill-tech-icon" viewBox="0 0 24 24"><path d="M12 2L2 22h20L12 2z"/></svg><span class="skill-name">HTML5</span></div><div class="skill-stars">★★★★★</div></div>
+            <div class="skill-item"><div class="skill-info"><svg class="skill-tech-icon" viewBox="0 0 24 24"><path d="M12 2l10 4.5v11L12 22 2 17.5v-11L12 2z"/></svg><span class="skill-name">CSS3 & Grid</span></div><div class="skill-stars">★★★★★</div></div>
+            <div class="skill-item"><div class="skill-info"><svg class="skill-tech-icon" viewBox="0 0 24 24"><path d="M3 3h18v18H3z"/></svg><span class="skill-name">JavaScript (ES6+)</span></div><div class="skill-stars">★★★★<span class="empty-star">★</span></div></div>
+          </div>
+        </div>
+
+        <div class="skill-category-card">
+          <div class="category-header"><span class="category-icon">🗄️</span><span>Database & Storage</span></div>
+          <div class="skills-list">
+            <div class="skill-item"><div class="skill-info"><svg class="skill-tech-icon" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 4.24 2 7v10c0 2.76 4.48 5 10 5s10-2.24 10-5V7c0-2.76-4.48-5-10-5z"/></svg><span class="skill-name">PostgreSQL</span></div><div class="skill-stars">★★★★<span class="empty-star">★</span></div></div>
+            <div class="skill-item"><div class="skill-info"><svg class="skill-tech-icon" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 4.24 2 7v10c0 2.76 4.48 5 10 5s10-2.24 10-5V7c0-2.76-4.48-5-10-5z"/></svg><span class="skill-name">MySQL</span></div><div class="skill-stars">★★★★<span class="empty-star">★</span></div></div>
+          </div>
+        </div>
+
+        <div class="skill-category-card">
+          <div class="category-header"><span class="category-icon">🛠️</span><span>Developer Tools</span></div>
+          <div class="skills-list">
+            <div class="skill-item"><div class="skill-info"><svg class="skill-tech-icon" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57"/></svg><span class="skill-name">GitHub</span></div><div class="skill-stars">★★★★★</div></div>
+            <div class="skill-item"><div class="skill-info"><svg class="skill-tech-icon" viewBox="0 0 24 24"><path d="M3 3h18v18H3z"/></svg><span class="skill-name">VS Code</span></div><div class="skill-stars">★★★★★</div></div>
+            <div class="skill-item"><div class="skill-info"><svg class="skill-tech-icon" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/></svg><span class="skill-name">IntelliJ IDEA</span></div><div class="skill-stars">★★★★★</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Luxury Diamond Section Divider -->
+    <div class="luxury-divider"><span class="diamond-icon"></span></div>
+
+    <!-- ==========================================================================
+         PART 6: PROJECTS SHOWCASE
+         ========================================================================== -->
+    <section id="projects" class="projects-wrapper">
+      <div class="section-title-wrapper">
+        <span class="section-tag">03. Portfolio</span>
+        <h2 class="section-heading">Featured Projects</h2>
+      </div>
+
+      <div class="tech-tree-container majestic" id="tech-tree-container">
+        
+        <!-- Project Description Overlay to fill top space -->
+        <div class="project-tree-description">
+          <h3>The Digital Knowledge Tree</h3>
+          <p>Explore the fruits of my labor. Each glowing node represents a unique project I have cultivated across Software Engineering, Web Development, and Robotics.</p>
+        </div>
+
+        <!-- Environmental Effects -->
+        <div class="tree-bg-glow"></div>
+        <div class="blue-fog"></div>
+        <div class="purple-mist"></div>
+        <div class="light-rays"></div>
+        <div id="tree-particles" class="tree-particles"></div>
+        <div class="fireflies-container"></div>
+        <div class="holographic-leaves-container"></div>
+
+        <svg class="tech-tree-svg" id="neural-tree-svg" viewBox="0 0 1000 1000" preserveAspectRatio="none">
+          <defs>
+            <filter id="neon-glow" x="-50%" y="-50%" width="200%" height="200%">
+              <feGaussianBlur stdDeviation="4" result="blur1" />
+              <feGaussianBlur stdDeviation="10" result="blur2" />
+              <feGaussianBlur stdDeviation="20" result="blur3" />
+              <feMerge>
+                <feMergeNode in="blur3" />
+                <feMergeNode in="blur2" />
+                <feMergeNode in="blur1" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+            
+            <!-- We will generate linearGradients dynamically in JS or use a base one -->
+            <linearGradient id="tree-grad" x1="0%" y1="100%" x2="0%" y2="0%">
+              <stop offset="0%" stop-color="#3B82F6" />
+              <stop offset="100%" stop-color="#22D3EE" />
+            </linearGradient>
+          </defs>
+          
+          <g id="fractal-tree-group" filter="url(#neon-glow)"></g>
+        </svg>
+
+        <!-- Dynamically generated Project Fruits will go here -->
+        <div id="fruits-container"></div>
+
+        
+      </div>
+
+    <!-- Luxury Diamond Section Divider -->
+    <div class="luxury-divider"><span class="diamond-icon"></span></div>
+
+    <!-- ==========================================================================
+         PART 7: EXPERIENCE TIMELINE
+         ========================================================================== -->
+    <section id="experience" class="experience-wrapper">
+      <div class="section-title-wrapper">
+        <span class="section-tag">04. Journey</span>
+        <h2 class="section-heading">Experience Timeline</h2>
+      </div>
+
+      <div class="timeline-container">
+        <div class="timeline-axis">
+          <div class="timeline-axis-fill"></div>
+        </div>
+        
+        <!-- 1: 2024 -->
+        <div class="timeline-item left">
+          <div class="timeline-node"></div>
+          <div class="timeline-card">
+            <span class="timeline-date-tag">2024</span>
+            <h3 class="timeline-role">Technical In-Charge</h3>
+            <h4 class="timeline-company">PSNA Robo Club</h4>
+            <p class="timeline-desc">Started my leadership journey by managing robotics activities, mentoring junior students, and supporting technical events.</p>
+          </div>
+        </div>
+
+        <!-- 2: February 2024 -->
+        <div class="timeline-item right">
+          <div class="timeline-node"></div>
+          <div class="timeline-card">
+            <span class="timeline-date-tag">February 2024</span>
+            <h3 class="timeline-role">Java Full Stack Developer Intern</h3>
+            <h4 class="timeline-company">Vinsup Infotech Pvt. Ltd.</h4>
+            <p class="timeline-desc">Completed a Java Full Stack Development internship using Java, Spring Boot, HTML, CSS, JavaScript and SQL.</p>
+          </div>
+        </div>
+
+        <!-- 3: February 2025 -->
+        <div class="timeline-item left">
+          <div class="timeline-node"></div>
+          <div class="timeline-card">
+            <span class="timeline-date-tag">February 2025</span>
+            <h3 class="timeline-role">Paper Presentation</h3>
+            <h4 class="timeline-company">Thiagarajar College</h4>
+            <p class="timeline-desc">Presented an innovative engineering research paper.</p>
+          </div>
+        </div>
+
+        <!-- 4: March 2025 -->
+        <div class="timeline-item right">
+          <div class="timeline-node"></div>
+          <div class="timeline-card">
+            <span class="timeline-date-tag">March 2025</span>
+            <h3 class="timeline-role">Paper Presentation</h3>
+            <h4 class="timeline-company">NPR College of Engineering</h4>
+            <p class="timeline-desc">Presented technical research and project ideas.</p>
+          </div>
+        </div>
+
+        <!-- 5: March 2025 -->
+        <div class="timeline-item left">
+          <div class="timeline-node"></div>
+          <div class="timeline-card">
+            <span class="timeline-date-tag">March 2025</span>
+            <h3 class="timeline-role">Paper Presentation</h3>
+            <h4 class="timeline-company">Sri Vidya College of Engineering</h4>
+            <p class="timeline-desc">Participated in an inter-college technical paper presentation.</p>
+          </div>
+        </div>
+
+        <!-- 6: October 2025 -->
+        <div class="timeline-item right">
+          <div class="timeline-node"></div>
+          <div class="timeline-card">
+            <span class="timeline-date-tag">October 2025</span>
+            <h3 class="timeline-role">Vice President</h3>
+            <h4 class="timeline-company">PSNA Robo Club</h4>
+            <p class="timeline-desc">Led Robo Club activities, organized workshops, managed technical teams, and mentored students.</p>
+          </div>
+        </div>
+
+        <!-- 7: November 2025 -->
+        <div class="timeline-item left">
+          <div class="timeline-node"></div>
+          <div class="timeline-card">
+            <span class="timeline-date-tag">November 2025</span>
+            <h3 class="timeline-role">National Hackathon</h3>
+            <h4 class="timeline-company">Fanthom Code Hackathon - RV Institute of Technology, Bengaluru</h4>
+            <p class="timeline-desc">Participated in a 24-hour national hackathon and built an AI-powered software solution.</p>
+          </div>
+        </div>
+
+        <!-- 8: January 2026 -->
+        <div class="timeline-item right">
+          <div class="timeline-node"></div>
+          <div class="timeline-card">
+            <span class="timeline-date-tag">January 2026</span>
+            <h3 class="timeline-role">Paper Presentation</h3>
+            <h4 class="timeline-company">Hindusthan College of Arts & Science, Coimbatore</h4>
+            <p class="timeline-desc">Presented a technical paper and shared engineering research.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Luxury Diamond Section Divider -->
+    <div class="luxury-divider"><span class="diamond-icon"></span></div>
+
+
+
+    <!-- ==========================================================================
+         PART 10: CONTACT SECTION
+         ========================================================================== -->
+    <section id="contact" class="contact-wrapper">
+      <div class="section-title-wrapper">
+        <span class="section-tag">06. Connect</span>
+        <h2 class="section-heading">Contact Me</h2>
+      </div>
+
+      <div class="contact-container minimal-contact">
+        <div class="contact-info-col">
+          <a href="https://mail.google.com/mail/?view=cm&fs=1&to=arulprakashs100@gmail.com" target="_blank" rel="noopener" class="contact-info-card scroll-reveal">
+            <div class="contact-card-icon"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg></div>
+            <div><div class="contact-card-label">EMAIL</div><div class="contact-card-val">arulprakashs100@gmail.com</div></div>
+          </a>
+          <a href="https://www.linkedin.com/in/arul-prakash-s-51a908294" target="_blank" rel="noopener" class="contact-info-card scroll-reveal" style="transition-delay: 0.1s;">
+            <div class="contact-card-icon"><svg viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg></div>
+            <div><div class="contact-card-label">LINKEDIN</div><div class="contact-card-val">linkedin.com/in/arul-prakash-s-51a908294</div></div>
+          </a>
+          <a href="https://github.com/arulprakashs100" target="_blank" rel="noopener" class="contact-info-card scroll-reveal" style="transition-delay: 0.2s;">
+            <div class="contact-card-icon"><svg viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57"/></svg></div>
+            <div><div class="contact-card-label">GITHUB</div><div class="contact-card-val">github.com/arulprakashs100</div></div>
+          </a>
+        </div>
+
+        <div class="contact-action-wrapper scroll-reveal" style="transition-delay: 0.3s;">
+          <a href="https://mail.google.com/mail/?view=cm&fs=1&to=arulprakashs100@gmail.com" target="_blank" rel="noopener" class="btn-send-msg">SEND EMAIL →</a>
+          <p class="contact-tagline">Let's connect and build something meaningful.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Golden Wave Divider above Footer -->
+    <div class="footer-wave-divider">
+      <svg viewBox="0 0 1200 120" preserveAspectRatio="none">
+        <path d="M0,0 C150,90 350,-40 500,40 C650,120 900,10 1200,40 L1200,120 L0,120 Z"></path>
+      </svg>
+    </div>
+
+    <!-- ==========================================================================
+         PARTS 11 & 12: LUXURY FOOTER
+         ========================================================================== -->
+    <footer class="site-footer">
+      <div class="footer-brand">
+        <span class="footer-logo-text">ARUL PRAKASH</span>
+      </div>
+
+      <ul class="footer-nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <p class="footer-bottom-text">
+        &copy; 2026 Arul Prakash. Engineered with <span>Anime Aura</span> aesthetic. | <a href="#" id="replay-btn" style="color:var(--accent-cyan); text-decoration:underline;">Replay Loader</a>
+      </p>
+    </footer>
+
+  </div>
+
+  <!-- SVG Turbulence Distortion Filter for Fluid Chakra Leakage -->
+  <svg style="position: absolute; width: 0; height: 0; pointer-events: none;">
+    <defs>
+      <filter id="chakra-leakage-filter">
+        <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" result="noise" seed="0" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="35" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- JavaScript Modules -->
+  <script src="js/backgrounds.js"></script>
+  <script src="js/loader.js"></script>
+  <script src="js/navbar.js"></script>
+  <script src="js/hero.js"></script>
+  <script src="js/about.js"></script>
+  <script src="js/skills.js"></script>
+  <script src="js/projects.js"></script>
+  <script src="js/experience.js"></script>
+  <script src="js/certificates.js"></script>
+  <script src="js/robotics.js"></script>
+  <script src="js/contact.js"></script>
+  <script src="js/effects.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

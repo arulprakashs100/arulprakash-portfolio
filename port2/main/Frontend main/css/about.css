@@ -1,0 +1,467 @@
+/* ==========================================================================
+   PART 4 - ANIME AURA ABOUT ME SECTION STYLES
+   Theme: Midnight Blue (#0B1023), Electric Blue (#3B82F6), Neon Purple (#7C3AED), Cyan (#22D3EE)
+   ========================================================================== */
+
+/* Main Section Wrapper */
+.about-wrapper {
+  position: relative;
+  padding: 110px 8%;
+  background: radial-gradient(circle at 15% 50%, #111836 0%, #05070D 85%);
+  overflow: hidden;
+}
+
+.about-wrapper::before {
+  content: '';
+  position: absolute;
+  top: -100px;
+  left: -100px;
+  width: 450px;
+  height: 450px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(124, 58, 237, 0.16) 0%, transparent 70%);
+  pointer-events: none;
+  filter: blur(60px);
+}
+
+/* --------------------------------------------------------------------------
+   2-COLUMN GRID LAYOUT (DESKTOP)
+   -------------------------------------------------------------------------- */
+.about-grid {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: 60px;
+  align-items: center;
+  margin-bottom: 60px;
+}
+
+/* Left Column: Profile Photo Visual */
+.about-visual-col {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.about-photo-wrapper {
+  position: relative;
+  width: 330px;
+  height: 330px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: photoFloat 5s ease-in-out infinite;
+}
+
+.about-ring-dotted {
+  position: absolute;
+  width: 108%;
+  height: 108%;
+  border-radius: 50%;
+  border: 2px dashed rgba(59, 130, 246, 0.45);
+  animation: rotateClockwise 25s linear infinite;
+  box-shadow: 0 0 20px rgba(59, 130, 246, 0.3);
+}
+
+.about-ring-glow {
+  position: absolute;
+  width: 98%;
+  height: 98%;
+  border-radius: 50%;
+  border: 1.5px solid rgba(124, 58, 237, 0.5);
+  box-shadow: 0 0 30px rgba(124, 58, 237, 0.4), inset 0 0 15px rgba(34, 211, 238, 0.2);
+}
+
+.about-img-box {
+  position: relative;
+  width: 88%;
+  height: 88%;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3px solid var(--primary-glow);
+  background: #0B1023;
+  box-shadow: 0 0 40px rgba(59, 130, 246, 0.45);
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.5s ease, box-shadow 0.5s ease;
+}
+
+.about-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  transition: transform 0.6s ease, filter 0.6s ease;
+}
+
+.about-photo-wrapper:hover .about-img-box {
+  transform: scale(1.04);
+  border-color: var(--accent-cyan);
+  box-shadow: 0 0 50px rgba(34, 211, 238, 0.65);
+}
+
+.about-photo-wrapper:hover .about-img {
+  transform: scale(1.08);
+  filter: brightness(1.1);
+}
+
+/* Floating Particles around Profile */
+.about-orbit-particle {
+  position: absolute;
+  color: var(--accent-cyan);
+  font-size: 1.1rem;
+  pointer-events: none;
+  text-shadow: 0 0 14px var(--primary-glow);
+  animation: orbitFloat 4s ease-in-out infinite alternate;
+}
+
+.op-1 { top: -5px; right: 25%; animation-delay: 0s; }
+.op-2 { bottom: 10px; left: 15%; font-size: 1.3rem; color: var(--secondary-glow); animation-delay: 1.2s; }
+.op-3 { top: 40%; left: -20px; font-size: 1rem; animation-delay: 2.1s; }
+
+/* Right Column: Story & Content */
+.about-content-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+}
+
+.about-greeting-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2rem, 3.2vw, 2.8rem);
+  font-weight: 700;
+  color: #FFFFFF;
+  line-height: 1.2;
+  margin-bottom: 15px;
+}
+
+.about-greeting-title span {
+  color: var(--accent-cyan);
+  background: linear-gradient(135deg, #F8FAFC 0%, #3B82F6 50%, #22D3EE 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 0 20px rgba(34, 211, 238, 0.4);
+}
+
+.about-story-text {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1rem;
+  font-weight: 300;
+  line-height: 1.8;
+  color: #9CA3AF;
+  margin-bottom: 20px;
+}
+
+/* Expandable Read More Accordion */
+.story-full {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: max-height 0.6s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.6s ease, margin-top 0.4s ease;
+  border-left: 2px solid rgba(59, 130, 246, 0.4);
+  padding-left: 16px;
+}
+
+.story-full.expanded {
+  max-height: 600px;
+  opacity: 1;
+  margin-top: 15px;
+  margin-bottom: 20px;
+}
+
+.story-full p {
+  margin-bottom: 12px;
+  font-size: 0.96rem;
+  color: #E5E7EB;
+}
+
+/* Read More Button */
+.btn-read-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 22px;
+  border: 1px solid rgba(34, 211, 238, 0.4);
+  border-radius: 30px;
+  background: rgba(59, 130, 246, 0.1);
+  color: var(--accent-cyan);
+  font-family: 'Cinzel', serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  margin-bottom: 30px;
+}
+
+.btn-read-more:hover {
+  background: rgba(124, 58, 237, 0.25);
+  border-color: var(--primary-glow);
+  color: #FFFFFF;
+  box-shadow: 0 0 20px rgba(59, 130, 246, 0.4);
+}
+
+.btn-read-more svg {
+  width: 14px;
+  height: 14px;
+  fill: currentColor;
+  transition: transform 0.35s ease;
+}
+
+.btn-read-more.active svg {
+  transform: rotate(180deg);
+}
+
+/* --------------------------------------------------------------------------
+   EDUCATION & CAREER GOAL CARDS
+   -------------------------------------------------------------------------- */
+.about-cards-row {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 25px;
+  margin-bottom: 50px;
+}
+
+.info-card {
+  background: #0B1023;
+  border: 1px solid rgba(59, 130, 246, 0.25);
+  border-radius: 12px;
+  padding: 26px 24px;
+  box-shadow: 0 10px 30px rgba(5, 7, 13, 0.7), inset 0 0 15px rgba(124, 58, 237, 0.08);
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.info-card:hover {
+  border-color: var(--accent-cyan);
+  transform: translateY(-6px);
+  box-shadow: 0 15px 35px rgba(59, 130, 246, 0.35), 0 0 20px rgba(124, 58, 237, 0.2);
+  background: #111836;
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: 'Cinzel', serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--accent-cyan);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(59, 130, 246, 0.2);
+}
+
+.card-icon {
+  font-size: 1.2rem;
+}
+
+.card-title-main {
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: #FFFFFF;
+  margin-bottom: 6px;
+}
+
+.card-subtext {
+  font-size: 0.88rem;
+  color: #9CA3AF;
+  line-height: 1.5;
+  margin-bottom: 10px;
+}
+
+.card-highlight {
+  display: inline-block;
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--accent-cyan);
+  background: rgba(34, 211, 238, 0.12);
+  padding: 4px 12px;
+  border-radius: 20px;
+  border: 1px solid rgba(34, 211, 238, 0.3);
+}
+
+.goal-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.goal-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.88rem;
+  color: #E5E7EB;
+}
+
+.goal-item-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--primary-glow);
+  box-shadow: 0 0 8px var(--primary-glow);
+}
+
+/* --------------------------------------------------------------------------
+   PERSONAL INTERESTS GRID
+   -------------------------------------------------------------------------- */
+.interests-wrapper {
+  width: 100%;
+  margin-bottom: 50px;
+}
+
+.interests-title {
+  font-family: 'Cinzel', serif;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  color: var(--accent-cyan);
+  text-transform: uppercase;
+  margin-bottom: 20px;
+  text-align: left;
+}
+
+.interests-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 15px;
+}
+
+.interest-chip {
+  background: #0B1023;
+  border: 1px solid rgba(59, 130, 246, 0.2);
+  border-radius: 8px;
+  padding: 14px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: default;
+}
+
+.interest-icon {
+  font-size: 1.4rem;
+  transition: transform 0.3s ease;
+}
+
+.interest-label {
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: #9CA3AF;
+  letter-spacing: 0.05em;
+}
+
+.interest-chip:hover {
+  background: rgba(124, 58, 237, 0.2);
+  border-color: var(--accent-cyan);
+  transform: translateY(-4px);
+  box-shadow: 0 0 20px rgba(34, 211, 238, 0.4);
+}
+
+.interest-chip:hover .interest-icon {
+  transform: scale(1.2);
+}
+
+.interest-chip:hover .interest-label {
+  color: #FFFFFF;
+}
+
+/* --------------------------------------------------------------------------
+   INSPIRATIONAL QUOTE CARD
+   -------------------------------------------------------------------------- */
+.about-quote-box {
+  width: 100%;
+  background: linear-gradient(135deg, rgba(11, 16, 35, 0.95) 0%, rgba(17, 24, 54, 0.95) 100%);
+  border: 1px solid rgba(59, 130, 246, 0.35);
+  border-radius: 12px;
+  padding: 32px 40px;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(5, 7, 13, 0.7), inset 0 0 20px rgba(124, 58, 237, 0.12);
+}
+
+.quote-mark {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 3rem;
+  color: var(--accent-cyan);
+  line-height: 0.5;
+  display: block;
+  margin-bottom: 10px;
+  opacity: 0.8;
+}
+
+.quote-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.35rem;
+  font-style: italic;
+  font-weight: 600;
+  color: var(--glow-white);
+  letter-spacing: 0.04em;
+  line-height: 1.5;
+  text-shadow: 0 0 18px rgba(59, 130, 246, 0.4);
+}
+
+/* --------------------------------------------------------------------------
+   RESPONSIVE LAYOUT
+   -------------------------------------------------------------------------- */
+@media (max-width: 992px) {
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .about-photo-wrapper {
+    width: 270px;
+    height: 270px;
+  }
+
+  .about-cards-row {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .interests-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 576px) {
+  .about-wrapper {
+    padding: 80px 5%;
+  }
+
+  .about-photo-wrapper {
+    width: 220px;
+    height: 220px;
+  }
+
+  .interests-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .about-quote-box {
+    padding: 24px 20px;
+  }
+
+  .quote-text {
+    font-size: 1.1rem;
+  }
+}
+
+@keyframes photoFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+@keyframes orbitFloat {
+  0% { transform: translateY(0) rotate(0deg); }
+  100% { transform: translateY(-10px) rotate(15deg); }
+}
